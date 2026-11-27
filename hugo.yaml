@@ -1,5 +1,5 @@
 baseURL: "https://latisle.dev"
-title: HycAI Space🥬
+title: Latisle
 paginate: 5
 theme: PaperMod
 
@@ -14,10 +14,10 @@ minify:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: HycAI Space🥬
-  description: "HycAI Space🥬"
+  title: Latisle
+  description: "lka space"
   keywords: [Blog, Tech, AI]
-  author: 🥬
+  author: lka
   # author: ["Me", "You"] # multiple authors
   images: ["<link or path of image for opengraph, twitter-cards>"]
   DateFormat: "January 2, 2006"
@@ -43,21 +43,18 @@ params:
   assets:
     # disableHLJS: true # to disable highlight.js
     # disableFingerprinting: true
-    favicon: "<link / abs url>"
-    favicon16x16: "<link / abs url>"
-    favicon32x32: "<link / abs url>"
-    apple_touch_icon: "<link / abs url>"
-    safari_pinned_tab: "<link / abs url>"
+    favicon: "favicon.ico"
+    favicon16x16: "favicon-16x16.png"
+    favicon32x32: "favicon-32x32.png"
+    apple_touch_icon: "brand/apple-touch-icon.png"
+    safari_pinned_tab: "safari-pinned-tab.svg"
 
   label:
-    text: "Home"
-    icon: /apple-touch-icon.png
-    iconHeight: 35
+    icon: "brand/latisle-mono.svg"
+    iconHeight: 39
 
-  # home-info mode
   homeInfoParams:
-    Title: "Hi there \U0001F44B"
-    Content: Dive with 🥬
+    Title: "👋 Hi, there"
 
   socialIcons:
     - name: github

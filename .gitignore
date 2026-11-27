@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Hugo build output
+/.hugo_build.lock
+/public/
+/resources/_gen/
+
+# Local design drafts and previews
+/work/

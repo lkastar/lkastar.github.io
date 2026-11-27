@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Latisle · 16 px</title>
+  <style>@media (prefers-color-scheme: dark){#island{fill:#C7D8F0} #waterline{fill:#79A9F5}}</style>
+  <g class="ink" fill="#243b5a">
+    <path id="island" d="M1.5 9 C2.4 8.7 3.3 8.1 4.0 6.9 C4.6 5.9 5.0 5.4 5.9 5.2 C6.9 5.0 7.5 5.2 8.3 5.9 C9.0 6.6 9.6 7.0 10.65 7.3 C12.2 7.7 13.2 8.1 14.7 9Z" fill="#24466B" />
+    <path id="waterline" d="M1 10H15V11H1Z" fill="#397DD8" />
+  </g>
+</svg>

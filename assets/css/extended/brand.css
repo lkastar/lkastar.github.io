@@ -1,0 +1,14 @@
+.header-nav .logo > a {
+    column-gap: 0;
+    font-size: 0;
+}
+
+.header-nav .logo > a > img {
+    border-radius: 0;
+    color-scheme: light;
+    width: auto;
+}
+
+:root[data-theme="dark"] .header-nav .logo > a > img {
+    color-scheme: dark;
+}
