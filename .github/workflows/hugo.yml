@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -20,7 +18,11 @@ defaults:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
     env:
       HUGO_VERSION: 0.163.3
     steps:
@@ -54,14 +56,42 @@ jobs:
           hugo \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --destination "$RUNNER_TEMP/latisle-site"
+
+      - name: Publish static files to main
+        run: |
+          test -s "$RUNNER_TEMP/latisle-site/index.html"
+          publish_dir="$RUNNER_TEMP/main"
+          if git show-ref --verify --quiet refs/remotes/origin/main; then
+            git worktree add --detach "$publish_dir" refs/remotes/origin/main
+          else
+            git worktree add --orphan -b main "$publish_dir"
+          fi
+
+          rsync -a --delete --exclude='/.git' "$RUNNER_TEMP/latisle-site/" "$publish_dir/"
+          touch "$publish_dir/.nojekyll"
+          git -C "$publish_dir" add --all
+          if ! git -C "$publish_dir" diff --cached --quiet; then
+            git -C "$publish_dir" \
+              -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'build: publish latisle site' -m "- Build the site from $GITHUB_SHA"
+            git -C "$publish_dir" push origin HEAD:refs/heads/main
+          fi
+
+          mkdir "$RUNNER_TEMP/pages-artifact"
+          git -C "$publish_dir" archive HEAD | tar -x -C "$RUNNER_TEMP/pages-artifact"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./public
+          path: ${{ runner.temp }}/pages-artifact
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
