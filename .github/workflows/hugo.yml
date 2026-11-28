@@ -2,7 +2,7 @@ name: Deploy Hugo site to Pages
 
 on:
   push:
-    branches: ["master"]
+    branches: ["src"]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ defaults:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/src'
     runs-on: ubuntu-latest
     permissions:
       contents: write
